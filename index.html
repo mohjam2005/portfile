@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمود جميل أبو عمشة - Portfolio | مطور لارفل ومواقع ويب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #2d3436;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .title {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .contact-info a:hover {
+            background: rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2a5298;
+            border-right: 5px solid #2a5298;
+            padding-right: 15px;
+            margin-bottom: 25px;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            transition: 0.3s;
+            border: 1px solid #e1e8ed;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transform: translateY(-3px);
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #2a5298;
+            text-decoration: none;
+            margin: 10px 0;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        .project-link i {
+            margin-left: 5px;
+        }
+
+        .project-date {
+            color: #e17055;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .project-desc {
+            color: #636e72;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            background: #dfe6e9;
+            color: #2d3436;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin: 5px 5px 0 0;
+        }
+
+        /* Skills */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Languages Table */
+        .lang-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .lang-table th, .lang-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        .lang-table th {
+            background: #2a5298;
+            color: white;
+            font-weight: 600;
+        }
+
+        .rating {
+            color: #f39c12;
+        }
+
+        /* References */
+        .ref-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .ref-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #1e3c72;
+            color: white;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8rem; }
+            .section-title { font-size: 1.4rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>محمود جميل أبو عمشة</h1>
+            <div class="title">
+                <i class="fas fa-code"></i> مطور لارفل ومواقع ويب | Full-Stack Developer
+            </div>
+            <div class="contact-info">
+                <a href="tel:0595970492"><i class="fas fa-phone"></i> 0595970492</a>
+                <a href="mailto:mohjam_2005@hotmail.com"><i class="fas fa-envelope"></i> mohjam_2005@hotmail.com</a>
+                <a href="#"><i class="fas fa-map-marker-alt"></i> فلسطين - غزة - بيت حانون</a>
+            </div>
+        </div>
+
+        <!-- Personal Info Brief -->
+        <div class="section">
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between;">
+                <div><i class="fas fa-calendar-alt"></i> تاريخ الميلاد: 8/12/1988</div>
+                <div><i class="fas fa-user-friends"></i> الحالة الاجتماعية: متزوج</div>
+                <div><i class="fas fa-graduation-cap"></i> المؤهل: تكنولوجيا معلومات - الجامعة الإسلامية بغزة 2011 (75.2%)</div>
+                <div><i class="fas fa-star"></i> الثانوية: 90.3% - مدرسة هايل عبد الحميد 2006</div>
+            </div>
+        </div>
+
+        <!-- Projects Portfolio -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-laptop-code"></i> المواقع والأنظمة التي قمت بتطويرها</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <div class="project-title">🔧 نظام إدارة شبكات وتركيبات</div>
+                    <a href="https://task.chatsky.net" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> task.chatsky.net</a>
+                    <div class="project-date"><i class="far fa-calendar"></i> 1-12-2025 إلى 1-1-2026</div>
+                    <div class="project-desc">إنشاء موقع لإدارة الشبكات والمشتركين، عمليات حسابية، إدارة مخزون، نظام صلاحيات بين الأدمن والفني.</div>
+                    <span class="tech-tag">Laravel</span>
+                    <span class="tech-tag">MySQL</span>
+                    <span class="tech-tag">Role-Based Access</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">🏨 موقع حجز فنادق</div>
+                    <a href="https://hotel.kevalayqueen.com" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> hotel.kevalayqueen.com</a>
+                    <div class="project-date"><i class="far fa-calendar"></i> 1-9-2025 إلى 1-11-2025</div>
+                    <div class="project-desc">إنشاء موقع حجز فنادق من الصفر، ربط بـ WhatsApp API، العديد من المزايا المتقدمة.</div>
+                    <span class="tech-tag">Laravel</span>
+                    <span class="tech-tag">WhatsApp API</span>
+                    <span class="tech-tag">REST API</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">🚢 موقع حجوزات سفن (ليبيا - تركيا)</div>
+                    <a href="https://admin.mmtbook.com" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> admin.mmtbook.com</a>
+                    <div class="project-date"><i class="far fa-calendar"></i> 1-7-2022 إلى 1-1-2023</div>
+                    <div class="project-desc">إنشاء الموقع من الصفر، عمليات حسابية معقدة، عمليات مالية وتقارير، ربط API، استخدام Vue.js + Data Table، دعم فني.</div>
+                    <span class="tech-tag">Laravel</span>
+                    <span class="tech-tag">Vue.js</span>
+                    <span class="tech-tag">API</span>
+                    <span class="tech-tag">DataTables</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">📰 جريدة ليفانت نيوز الإخبارية</div>
+                    <a href="https://thelevantnews.com" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> thelevantnews.com</a>
+                    <div class="project-date"><i class="far fa-calendar"></i> 10/10/2019 إلى 1/6/2022</div>
+                    <div class="project-desc">إضافة العديد من المميزات، التعامل مع API، تقارير، النشر التلقائي على فيسبوك، العديد من المزايا.</div>
+                    <span class="tech-tag">Laravel</span>
+                    <span class="tech-tag">Facebook API</span>
+                    <span class="tech-tag">Auto-Publishing</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">🌍 موقع مهاجرون الآن</div>
+                    <a href="https://immigrantsnow.com" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> immigrantsnow.com</a>
+                    <div class="project-date"><i class="far fa-calendar"></i> 10/10/2019 إلى 1/6/2022</div>
+                    <div class="project-desc">إضافة عمليات نشر تلقائي، ربط بـ API، تقارير وبحث، تعديل بالتصميم، نظام استطلاع.</div>
+                    <span class="tech-tag">Laravel</span>
+                    <span class="tech-tag">API Integration</span>
+                    <span class="tech-tag">Surveys</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">💼 منصة بروفايلات للعمل الحر</div>
+                    <a href="https://profilaat.com" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> profilaat.com</a>
+                    <div class="project-date"><i class="far fa-calendar"></i> 10/2/2019 إلى 1/7/2021</div>
+                    <div class="project-desc">التطوير وإضافة العديد من المزايا، الربط مع API، عمل دعم فني.</div>
+                    <span class="tech-tag">Laravel</span>
+                    <span class="tech-tag">API</span>
+                    <span class="tech-tag">Technical Support</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">🏢 وزارة المواصلات - خدمات إلكترونية</div>
+                    <a href="https://eservices.mot.ps/schools-voice-test/admin" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> اختبارات المدارس</a>
+                    <a href="https://eservices.mot.ps/trial-exams" target="_blank" class="project-link" style="display: block;"><i class="fas fa-external-link-alt"></i> امتحانات تجريبية</a>
+                    <div class="project-date"><i class="far fa-calendar"></i> 10/6/2020 إلى 10/12/2020</div>
+                    <div class="project-desc">CRUD، بحث، تقارير، Ajax، CSS، Bootstrap، JavaScript، jQuery، Data Table with Ajax، Admin Panel، React، Node.js.</div>
+                    <span class="tech-tag">Laravel</span>
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">Ajax</span>
+                    <span class="tech-tag">Bootstrap</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">🩺 مشروع طبيبي (شركة القمة للبرمجيات)</div>
+                    <div class="project-date"><i class="far fa-calendar"></i> 3/3/2019 إلى 3/3/2020</div>
+                    <div class="project-desc">برمجة وإصلاح العديد من المواقع، مشروع طبيبي باستخدام Laravel، التطوير باستخدام React و Node.js.</div>
+                    <span class="tech-tag">Laravel</span>
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Node.js</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-microchip"></i> المعرفة بالحاسوب والتقنيات</h2>
+            <div class="skills-list">
+                <span class="skill-item">PHP Laravel 7-8</span>
+                <span class="skill-item">ASP.NET</span>
+                <span class="skill-item">Java</span>
+                <span class="skill-item">React</span>
+                <span class="skill-item">NodeJS</span>
+                <span class="skill-item">JQUERY & AJAX</span>
+                <span class="skill-item">Vue.js</span>
+                <span class="skill-item">MySQL</span>
+                <span class="skill-item">SQL Server</span>
+                <span class="skill-item">Magento</span>
+                <span class="skill-item">C#</span>
+                <span class="skill-item">C++</span>
+                <span class="skill-item">WordPress</span>
+                <span class="skill-item">Photoshop CS5</span>
+                <span class="skill-item">Microsoft Office (Word, Excel, PowerPoint, Access)</span>
+            </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-certificate"></i> الدورات التدريبية</h2>
+            <ul style="list-style: none; line-height: 2;">
+                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>ASP.NET MVC 5</strong> - خالد السعداني (44 يوم)</li>
+                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>Laravel 5 بالعربي</strong> - دورات مهارة / علوي الحبشي (20 ساعة)</li>
+                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>Laravel 4 بالعربي</strong> - دورات مهارة / علوي الحبشي (20 ساعة)</li>
+                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>Create an E-Commerce Website with Laravel 5.2</strong> - dunebook.com</li>
+                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>Online Survey</strong> - مؤسسة الميرسي كور (35 ساعة)</li>
+                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>إسعاف أولي</strong> - جمعية الهلال الأحمر الفلسطيني (25 ساعة)</li>
+                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>لغة إنجليزية متقدمة</strong> - المدرسة الأمريكية بغزة (30 ساعة)</li>
+                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>إدارة مالية + إدارة مشاريع + تجنيد أموال</strong> - شبكة المنظمات الأهلية</li>
+                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>برمجة مواقع الويب بـ ASP.net</strong> - الجامعة الإسلامية (40 ساعة)</li>
+                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>PHP, C#, Java وبرمجة الويب</strong> - شركة خبراء تكنولوجيا المعلومات (50 ساعة)</li>
+            </ul>
+        </div>
+
+        <!-- Languages -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-language"></i> اللغات</h2>
+            <table class="lang-table">
+                <thead>
+                    <tr><th>اللغة</th><th>قراءة</th><th>كتابة</th><th>محادثة</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>العربية</td><td>ممتاز</td><td>ممتاز</td><td>ممتاز</td></tr>
+                    <tr><td>الإنجليزية</td><td>جيد جدا</td><td>جيد جدا</td><td>جيد</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Personal Skills -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-heart"></i> المهارات الشخصية والهوايات</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+                <span class="skill-item" style="background: #e17055;">🖌️ الخط الجميل (نسخ + رقعة)</span>
+                <span class="skill-item" style="background: #e17055;">🎨 الرسم وتنسيق الألوان</span>
+                <span class="skill-item" style="background: #6c5ce7;">📚 قراءة الكتب المتنوعة</span>
+                <span class="skill-item" style="background: #6c5ce7;">⚽ كرة القدم</span>
+                <span class="skill-item" style="background: #00b894;">🎬 مونتاج فيديو (Sony Vegas)</span>
+                <span class="skill-item" style="background: #00b894;">📢 تسويق إلكتروني</span>
+            </div>
+        </div>
+
+        <!-- References -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-users"></i> المعرفون</h2>
+            <div class="ref-grid">
+                <div class="ref-card">
+                    <i class="fas fa-user-tie" style="font-size: 2rem; color: #2a5298;"></i>
+                    <h3>م. ياسين أبو عودة</h3>
+                    <p>رئيس قسم الحاسوب - بلدية بيت حانون</p>
+                    <p><i class="fas fa-phone"></i> 0599601388</p>
+                </div>
+                <div class="ref-card">
+                    <i class="fas fa-chalkboard-teacher" style="font-size: 2rem; color: #2a5298;"></i>
+                    <h3>خير دردونة</h3>
+                    <p>معلم صحة - وزارة التربية والتعليم</p>
+                    <p><i class="fas fa-phone"></i> 0599536850</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Links -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-link"></i> روابط إضافية للمشاريع</h2>
+            <ul style="list-style: none; line-height: 2;">
+                <li><i class="fas fa-globe"></i> <a href="http://transfer.kevalayqueen.com" target="_blank">http://transfer.kevalayqueen.com</a></li>
+                <li><i class="fas fa-globe"></i> <a href="https://eservices.mot.ps/gov-cars" target="_blank">https://eservices.mot.ps/gov-cars</a></li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><i class="fas fa-code"></i> تم إنشاء هذا الـ Portfolio بواسطة محمود جميل أبو عمشة - مطور لارفل ومواقع ويب</p>
+            <p style="margin-top: 10px; opacity: 0.7;">© 2026 - جميع الحقوق محفوظة</p>
+        </div>
+    </div>
+</body>
+</html>
