@@ -1,490 +1,468 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>محمود جميل أبو عمشة - Portfolio | مبرمج Full-Stack ومطور Flutter</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahmoud Abu Amsha | Full-Stack & Flutter Developer</title>
+<meta name="description" content="Full-Stack & Flutter developer with 10+ years of experience. Flutter mobile apps, Laravel systems, REST APIs. White-label development for agencies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --bg:#0b1120; --bg2:#111a2e; --card:#141f36; --line:#22304d;
+  --text:#e6ecf5; --muted:#93a3bd; --accent:#38bdf8; --accent2:#22d3ee; --ok:#34d399;
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo','Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+html[lang="en"] body{font-family:'Inter','Cairo',sans-serif}
+a{color:inherit;text-decoration:none}
+html[lang="ar"] [lang="en"]:not(html){display:none!important}
+html[lang="en"] [lang="ar"]:not(html){display:none!important}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
 
-        body {
-            font-family: 'Cairo', sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            color: #2d3436;
-            line-height: 1.6;
-        }
+/* Nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,17,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-weight:800;font-size:1.1rem;letter-spacing:.2px}
+.brand b{color:var(--accent)}
+.links{display:flex;gap:22px;font-size:.95rem;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.lang-btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+.lang-btn:hover{border-color:var(--accent)}
 
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 20px;
-        }
+/* Hero */
+.hero{padding:80px 0 60px;background:radial-gradient(900px 400px at 80% -10%,rgba(56,189,248,.18),transparent 60%),radial-gradient(700px 400px at 0% 10%,rgba(34,211,238,.10),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(52,211,153,.12);color:var(--ok);border:1px solid rgba(52,211,153,.3);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
+.badge i{font-size:.55rem}
+.hero h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.2;margin:18px 0 10px;font-weight:800}
+.hero h1 .g{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:1.1rem;max-width:620px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:.95rem;transition:.2s}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#04121f}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(56,189,248,.3)}
+.btn-ghost{border:1px solid var(--line);background:var(--card)}
+.btn-ghost:hover{border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px;max-width:560px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:1.6rem;color:var(--accent);line-height:1.2}
+.stat span{color:var(--muted);font-size:.85rem}
 
-        /* Header Section */
-        .header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-            border-radius: 20px;
-            padding: 40px;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            text-align: center;
-        }
+/* Phone mockup */
+.phone{width:250px;height:500px;margin:0 auto;border-radius:38px;background:#05080f;border:10px solid #1c2740;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px #2a3a5c;position:relative;overflow:hidden}
+.phone:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:20px;border-radius:12px;background:#05080f;z-index:2}
+.screen{position:absolute;inset:0;padding:44px 16px 16px;background:linear-gradient(180deg,#0f2a44,#0b1626)}
+.screen .s-top{display:flex;justify-content:space-between;align-items:center;color:#cfe8ff;font-weight:800;font-size:1rem;margin-bottom:14px}
+.screen .s-search{background:rgba(255,255,255,.08);border-radius:10px;height:34px;margin-bottom:14px}
+.screen .s-banner{height:90px;border-radius:14px;background:linear-gradient(120deg,var(--accent),#6366f1);margin-bottom:14px}
+.screen .s-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.screen .s-item{height:110px;border-radius:12px;background:rgba(255,255,255,.07);position:relative}
+.screen .s-item:after{content:"";position:absolute;left:10px;right:30px;bottom:12px;height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
+.screen .s-nav{position:absolute;left:16px;right:16px;bottom:14px;height:44px;border-radius:14px;background:rgba(255,255,255,.08)}
+.phone-cap{text-align:center;color:var(--muted);font-size:.85rem;margin-top:14px}
 
-        .header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
+/* Sections */
+section{padding:70px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:34px}
+.sec-head small{color:var(--accent);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:.8rem}
+.sec-head h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-top:4px}
+.sec-head p{color:var(--muted);max-width:640px;margin-top:6px}
 
-        .header .title {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            margin-bottom: 20px;
-        }
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.2s}
+.card:hover{border-color:#33507f;transform:translateY(-3px)}
+.icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(56,189,248,.12);color:var(--accent);font-size:1.2rem;margin-bottom:14px}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.93rem}
 
-        .contact-info {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 25px;
-            margin-top: 20px;
-        }
+/* Projects */
+.proj{display:flex;flex-direction:column}
+.proj .tag-top{display:inline-block;font-size:.75rem;font-weight:700;color:var(--accent2);background:rgba(34,211,238,.1);border-radius:999px;padding:3px 10px;margin-bottom:10px;align-self:flex-start}
+.proj.featured{grid-column:span 2;background:linear-gradient(135deg,#16284a,#141f36);border-color:#2c4877}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:.75rem;padding:4px 10px;border-radius:999px;background:#1b2945;color:#bcd0ec;border:1px solid var(--line)}
+.proj .plink{margin-top:auto;padding-top:16px;color:var(--accent);font-weight:600;font-size:.9rem;display:inline-flex;gap:8px;align-items:center}
+.proj .plink:hover{text-decoration:underline}
 
-        .contact-info a {
-            color: white;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(255,255,255,0.2);
-            padding: 8px 20px;
-            border-radius: 50px;
-            transition: 0.3s;
-        }
+/* Process */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{position:relative;padding-top:58px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:22px;inset-inline-start:24px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#04121f;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.promise div{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.93rem}
+.promise i{color:var(--ok);margin-top:5px}
 
-        .contact-info a:hover {
-            background: rgba(255,255,255,0.4);
-            transform: translateY(-2px);
-        }
+/* Skills */
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills span{padding:9px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.9rem}
+.skills span.hl{border-color:rgba(56,189,248,.5);color:var(--accent)}
 
-        /* Section Styles */
-        .section {
-            background: white;
-            border-radius: 20px;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            transition: transform 0.3s;
-        }
+/* Timeline */
+.tl{border-inline-start:2px solid var(--line);padding-inline-start:24px;display:grid;gap:22px}
+.tl .item{position:relative}
+.tl .item:before{content:"";position:absolute;inset-inline-start:-32px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl .when{color:var(--accent);font-size:.85rem;font-weight:700}
+.tl h3{font-size:1.05rem}
+.tl .where{color:var(--muted);font-size:.9rem}
 
-        .section:hover {
-            transform: translateY(-5px);
-        }
+/* Contact */
+.contact{text-align:center;background:linear-gradient(135deg,#123257,#0f1d36);border:1px solid #2c4877;border-radius:24px;padding:50px 24px}
+.contact h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800}
+.contact p{color:var(--muted);margin:8px auto 26px;max-width:560px}
+.contact .cta{justify-content:center}
+.btn-wa{background:#25d366;color:#05210f}
+.btn-wa:hover{transform:translateY(-2px)}
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.85rem}
 
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: #2a5298;
-            border-right: 5px solid #2a5298;
-            padding-right: 15px;
-            margin-bottom: 25px;
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 25px;
-        }
-
-        .project-card {
-            background: #f8f9fa;
-            border-radius: 15px;
-            padding: 20px;
-            transition: 0.3s;
-            border: 1px solid #e1e8ed;
-        }
-
-        .project-card:hover {
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            transform: translateY(-3px);
-        }
-
-        .project-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #1e3c72;
-            margin-bottom: 10px;
-        }
-
-        .project-link {
-            display: inline-block;
-            color: #2a5298;
-            text-decoration: none;
-            margin: 10px 0;
-            font-size: 0.9rem;
-            word-break: break-all;
-        }
-
-        .project-link i {
-            margin-left: 5px;
-        }
-
-        .project-date {
-            color: #e17055;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin: 10px 0;
-        }
-
-        .project-desc {
-            color: #636e72;
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        .tech-tag {
-            display: inline-block;
-            background: #dfe6e9;
-            color: #2d3436;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            margin: 5px 5px 0 0;
-        }
-
-        /* Skills */
-        .skills-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .skill-item {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 8px 18px;
-            border-radius: 30px;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        /* Languages Table */
-        .lang-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-
-        .lang-table th, .lang-table td {
-            padding: 12px;
-            text-align: center;
-            border-bottom: 1px solid #e1e8ed;
-        }
-
-        .lang-table th {
-            background: #2a5298;
-            color: white;
-            font-weight: 600;
-        }
-
-        .rating {
-            color: #f39c12;
-        }
-
-        /* References */
-        .ref-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .ref-card {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 15px;
-            text-align: center;
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 30px;
-            background: #1e3c72;
-            color: white;
-            border-radius: 20px;
-            margin-top: 20px;
-        }
-
-        @media (max-width: 768px) {
-            .header h1 { font-size: 1.8rem; }
-            .section-title { font-size: 1.4rem; }
-            .projects-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+@media (max-width:900px){
+  .hero-grid,.grid2{grid-template-columns:1fr}
+  .grid3,.steps,.promise{grid-template-columns:1fr 1fr}
+  .proj.featured{grid-column:span 2}
+  .links{display:none}
+}
+@media (max-width:600px){
+  .grid3,.steps,.promise{grid-template-columns:1fr}
+  .proj.featured{grid-column:auto}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .hero{padding-top:50px}
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <h1>محمود جميل أبو عمشة</h1>
-            <div class="title">
-                <i class="fas fa-code"></i> مبرمج Full-Stack ومطور تطبيقات Flutter | Full-Stack & Flutter Developer
-            </div>
-            <div class="contact-info">
-                <a href="tel:0595970492"><i class="fas fa-phone"></i> 0595970492</a>
-                <a href="mailto:mohjam_2005@hotmail.com"><i class="fas fa-envelope"></i> mohjam_2005@hotmail.com</a>
-                <a href="#"><i class="fas fa-map-marker-alt"></i> فلسطين - غزة - بيت حانون</a>
-            </div>
-        </div>
 
-        <!-- Personal Info Brief -->
-        <div class="section">
-            <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between;">
-                <div><i class="fas fa-calendar-alt"></i> تاريخ الميلاد: 8/12/1988</div>
-                <div><i class="fas fa-user-friends"></i> الحالة الاجتماعية: متزوج</div>
-                <div><i class="fas fa-graduation-cap"></i> المؤهل: تكنولوجيا معلومات - الجامعة الإسلامية بغزة 2011 (75.2%)</div>
-                <div><i class="fas fa-star"></i> الثانوية: 90.3% - مدرسة هايل عبد الحميد 2006</div>
-            </div>
-        </div>
-
-        <!-- Projects Portfolio -->
-        <div class="section">
-            <h2 class="section-title"><i class="fas fa-laptop-code"></i> المواقع والأنظمة التي قمت بتطويرها</h2>
-            <div class="projects-grid">
-
-                <div class="project-card">
-                    <div class="project-title">🛒 AZURA - منصة سوق إلكتروني (تطبيق جوال + موقع)</div>
-                    <a href="https://azura.testingsystem.it.com/" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> azura.testingsystem.it.com</a>
-                    <div class="project-desc">تطوير تطبيق جوال بـ Flutter لمنصة سوق إلكتروني مرتبط بموقع ولوحة تحكم Laravel عبر REST API، بتصميم خاص للتطبيق مع جميع وظائف الموقع.</div>
-                    <span class="tech-tag">Flutter</span>
-                    <span class="tech-tag">Dart</span>
-                    <span class="tech-tag">Laravel</span>
-                    <span class="tech-tag">REST API</span>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-title">⏱️ نظام متابعة الموظفين والحضور والانصراف</div>
-                    <a href="https://emp.mot.ps/" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> emp.mot.ps</a>
-                    <div class="project-desc">نظام لمتابعة الموظفين وتسجيل الحضور والانصراف وإدارة المهام، مع تقارير وصلاحيات متعددة للمستخدمين.</div>
-                    <span class="tech-tag">Laravel</span>
-                    <span class="tech-tag">Livewire</span>
-                    <span class="tech-tag">MySQL</span>
-                    <span class="tech-tag">Reports</span>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-title">📖 أكاديمية الهداية</div>
-                    <a href="https://emp.mot.ps/quran/public/" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> emp.mot.ps/quran</a>
-                    <div class="project-desc">منصة إلكترونية لإدارة أكاديمية الهداية لتعليم القرآن الكريم ومتابعة الطلاب.</div>
-                    <span class="tech-tag">Laravel</span>
-                    <span class="tech-tag">MySQL</span>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-title">📝 نظام الامتحانات الإلكترونية</div>
-                    <a href="https://eservices.mot.ps/exams/public/login" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> eservices.mot.ps/exams</a>
-                    <div class="project-desc">نظام امتحانات للطلاب موزع على المديريات، مع أدوار وصلاحيات مختلفة (مالك، مدقق، مستخدمين) وتقارير للنتائج.</div>
-                    <span class="tech-tag">Laravel</span>
-                    <span class="tech-tag">MySQL</span>
-                    <span class="tech-tag">Role-Based Access</span>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-title">🔧 نظام إدارة شبكات وتركيبات</div>
-                    <a href="https://task.chatsky.net" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> task.chatsky.net</a>
-                    <div class="project-date"><i class="far fa-calendar"></i> 1-12-2025 إلى 1-1-2026</div>
-                    <div class="project-desc">إنشاء موقع لإدارة الشبكات والمشتركين، عمليات حسابية، إدارة مخزون، نظام صلاحيات بين الأدمن والفني.</div>
-                    <span class="tech-tag">Laravel</span>
-                    <span class="tech-tag">MySQL</span>
-                    <span class="tech-tag">Role-Based Access</span>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-title">🏨 موقع حجز فنادق</div>
-                    <a href="https://hotel.kevalayqueen.com" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> hotel.kevalayqueen.com</a>
-                    <div class="project-date"><i class="far fa-calendar"></i> 1-9-2025 إلى 1-11-2025</div>
-                    <div class="project-desc">إنشاء موقع حجز فنادق من الصفر، ربط بـ WhatsApp API، العديد من المزايا المتقدمة.</div>
-                    <span class="tech-tag">Laravel</span>
-                    <span class="tech-tag">WhatsApp API</span>
-                    <span class="tech-tag">REST API</span>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-title">🚢 موقع حجوزات سفن (ليبيا - تركيا)</div>
-                    <a href="https://admin.mmtbook.com" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> admin.mmtbook.com</a>
-                    <div class="project-date"><i class="far fa-calendar"></i> 1-7-2022 إلى 1-1-2023</div>
-                    <div class="project-desc">إنشاء الموقع من الصفر، عمليات حسابية معقدة، عمليات مالية وتقارير، ربط API، استخدام Vue.js + Data Table، دعم فني.</div>
-                    <span class="tech-tag">Laravel</span>
-                    <span class="tech-tag">Vue.js</span>
-                    <span class="tech-tag">API</span>
-                    <span class="tech-tag">DataTables</span>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-title">📰 جريدة ليفانت نيوز الإخبارية</div>
-                    <a href="https://thelevantnews.com" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> thelevantnews.com</a>
-                    <div class="project-date"><i class="far fa-calendar"></i> 10/10/2019 إلى 1/6/2022</div>
-                    <div class="project-desc">إضافة العديد من المميزات، التعامل مع API، تقارير، النشر التلقائي على فيسبوك، العديد من المزايا.</div>
-                    <span class="tech-tag">Laravel</span>
-                    <span class="tech-tag">Facebook API</span>
-                    <span class="tech-tag">Auto-Publishing</span>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-title">🌍 موقع مهاجرون الآن</div>
-                    <a href="https://immigrantsnow.com" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> immigrantsnow.com</a>
-                    <div class="project-date"><i class="far fa-calendar"></i> 10/10/2019 إلى 1/6/2022</div>
-                    <div class="project-desc">إضافة عمليات نشر تلقائي، ربط بـ API، تقارير وبحث، تعديل بالتصميم، نظام استطلاع.</div>
-                    <span class="tech-tag">Laravel</span>
-                    <span class="tech-tag">API Integration</span>
-                    <span class="tech-tag">Surveys</span>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-title">💼 منصة بروفايلات للعمل الحر</div>
-                    <a href="https://profilaat.com" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> profilaat.com</a>
-                    <div class="project-date"><i class="far fa-calendar"></i> 10/2/2019 إلى 1/7/2021</div>
-                    <div class="project-desc">التطوير وإضافة العديد من المزايا، الربط مع API، عمل دعم فني.</div>
-                    <span class="tech-tag">Laravel</span>
-                    <span class="tech-tag">API</span>
-                    <span class="tech-tag">Technical Support</span>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-title">🏢 وزارة المواصلات - خدمات إلكترونية</div>
-                    <a href="https://eservices.mot.ps/schools-voice-test/admin" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> اختبارات المدارس</a>
-                    <a href="https://eservices.mot.ps/trial-exams" target="_blank" class="project-link" style="display: block;"><i class="fas fa-external-link-alt"></i> امتحانات تجريبية</a>
-                    <div class="project-date"><i class="far fa-calendar"></i> 10/6/2020 إلى 10/12/2020</div>
-                    <div class="project-desc">CRUD، بحث، تقارير، Ajax، CSS، Bootstrap، JavaScript، jQuery، Data Table with Ajax، Admin Panel، React، Node.js.</div>
-                    <span class="tech-tag">Laravel</span>
-                    <span class="tech-tag">React</span>
-                    <span class="tech-tag">Node.js</span>
-                    <span class="tech-tag">Ajax</span>
-                    <span class="tech-tag">Bootstrap</span>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-title">🩺 مشروع طبيبي (شركة القمة للبرمجيات)</div>
-                    <div class="project-date"><i class="far fa-calendar"></i> 3/3/2019 إلى 3/3/2020</div>
-                    <div class="project-desc">برمجة وإصلاح العديد من المواقع، مشروع طبيبي باستخدام Laravel، التطوير باستخدام React و Node.js.</div>
-                    <span class="tech-tag">Laravel</span>
-                    <span class="tech-tag">React</span>
-                    <span class="tech-tag">Node.js</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Technical Skills -->
-        <div class="section">
-            <h2 class="section-title"><i class="fas fa-microchip"></i> المعرفة بالحاسوب والتقنيات</h2>
-            <div class="skills-list">
-                <span class="skill-item">Flutter</span>
-                <span class="skill-item">Dart</span>
-                <span class="skill-item">PHP Laravel</span>
-                <span class="skill-item">Livewire</span>
-                <span class="skill-item">REST API</span>
-                <span class="skill-item">ASP.NET</span>
-                <span class="skill-item">Java</span>
-                <span class="skill-item">React</span>
-                <span class="skill-item">NodeJS</span>
-                <span class="skill-item">JQUERY & AJAX</span>
-                <span class="skill-item">Vue.js</span>
-                <span class="skill-item">MySQL</span>
-                <span class="skill-item">SQL Server</span>
-                <span class="skill-item">Magento</span>
-                <span class="skill-item">C#</span>
-                <span class="skill-item">C++</span>
-                <span class="skill-item">WordPress</span>
-                <span class="skill-item">Photoshop CS5</span>
-                <span class="skill-item">Microsoft Office (Word, Excel, PowerPoint, Access)</span>
-            </div>
-        </div>
-
-        <!-- Certifications -->
-        <div class="section">
-            <h2 class="section-title"><i class="fas fa-certificate"></i> الدورات التدريبية</h2>
-            <ul style="list-style: none; line-height: 2;">
-                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>ASP.NET MVC 5</strong> - خالد السعداني (44 يوم)</li>
-                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>Laravel 5 بالعربي</strong> - دورات مهارة / علوي الحبشي (20 ساعة)</li>
-                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>Laravel 4 بالعربي</strong> - دورات مهارة / علوي الحبشي (20 ساعة)</li>
-                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>Create an E-Commerce Website with Laravel 5.2</strong> - dunebook.com</li>
-                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>Online Survey</strong> - مؤسسة الميرسي كور (35 ساعة)</li>
-                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>إسعاف أولي</strong> - جمعية الهلال الأحمر الفلسطيني (25 ساعة)</li>
-                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>لغة إنجليزية متقدمة</strong> - المدرسة الأمريكية بغزة (30 ساعة)</li>
-                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>إدارة مالية + إدارة مشاريع + تجنيد أموال</strong> - شبكة المنظمات الأهلية</li>
-                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>برمجة مواقع الويب بـ ASP.net</strong> - الجامعة الإسلامية (40 ساعة)</li>
-                <li><i class="fas fa-check-circle" style="color: #2a5298;"></i> <strong>PHP, C#, Java وبرمجة الويب</strong> - شركة خبراء تكنولوجيا المعلومات (50 ساعة)</li>
-            </ul>
-        </div>
-
-        <!-- Languages -->
-        <div class="section">
-            <h2 class="section-title"><i class="fas fa-language"></i> اللغات</h2>
-            <table class="lang-table">
-                <thead>
-                    <tr><th>اللغة</th><th>قراءة</th><th>كتابة</th><th>محادثة</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>العربية</td><td>ممتاز</td><td>ممتاز</td><td>ممتاز</td></tr>
-                    <tr><td>الإنجليزية</td><td>جيد جدا</td><td>جيد جدا</td><td>جيد</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Personal Skills -->
-        <div class="section">
-            <h2 class="section-title"><i class="fas fa-heart"></i> المهارات الشخصية والهوايات</h2>
-            <div style="display: flex; flex-wrap: wrap; gap: 15px;">
-                <span class="skill-item" style="background: #e17055;">🖌️ الخط الجميل (نسخ + رقعة)</span>
-                <span class="skill-item" style="background: #e17055;">🎨 الرسم وتنسيق الألوان</span>
-                <span class="skill-item" style="background: #6c5ce7;">📚 قراءة الكتب المتنوعة</span>
-                <span class="skill-item" style="background: #6c5ce7;">⚽ كرة القدم</span>
-                <span class="skill-item" style="background: #00b894;">🎬 مونتاج فيديو (Sony Vegas)</span>
-                <span class="skill-item" style="background: #00b894;">📢 تسويق إلكتروني</span>
-            </div>
-        </div>
-
-        <!-- References -->
-        <div class="section">
-            <h2 class="section-title"><i class="fas fa-users"></i> المعرفون</h2>
-            <div class="ref-grid">
-                <div class="ref-card">
-                    <i class="fas fa-user-tie" style="font-size: 2rem; color: #2a5298;"></i>
-                    <h3>م. ياسين أبو عودة</h3>
-                    <p>رئيس قسم الحاسوب - بلدية بيت حانون</p>
-                    <p><i class="fas fa-phone"></i> 0599601388</p>
-                </div>
-                <div class="ref-card">
-                    <i class="fas fa-chalkboard-teacher" style="font-size: 2rem; color: #2a5298;"></i>
-                    <h3>خير دردونة</h3>
-                    <p>معلم صحة - وزارة التربية والتعليم</p>
-                    <p><i class="fas fa-phone"></i> 0599536850</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Additional Links -->
-        <div class="section">
-            <h2 class="section-title"><i class="fas fa-link"></i> روابط إضافية للمشاريع</h2>
-            <ul style="list-style: none; line-height: 2;">
-                <li><i class="fas fa-globe"></i> <a href="http://transfer.kevalayqueen.com" target="_blank">http://transfer.kevalayqueen.com</a></li>
-                <li><i class="fas fa-globe"></i> <a href="https://eservices.mot.ps/gov-cars" target="_blank">https://eservices.mot.ps/gov-cars</a></li>
-            </ul>
-        </div>
-
-        <!-- Footer -->
-        <div class="footer">
-            <p><i class="fas fa-code"></i> تم إنشاء هذا الـ Portfolio بواسطة محمود جميل أبو عمشة - مبرمج Full-Stack ومطور Flutter</p>
-            <p style="margin-top: 10px; opacity: 0.7;">© 2026 - جميع الحقوق محفوظة</p>
-        </div>
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand"><span lang="ar">محمود <b>أبو عمشة</b></span><span lang="en">Mahmoud <b>Abu Amsha</b></span></a>
+    <div class="links">
+      <a href="#services"><span lang="ar">الخدمات</span><span lang="en">Services</span></a>
+      <a href="#work"><span lang="ar">الأعمال</span><span lang="en">Work</span></a>
+      <a href="#process"><span lang="ar">طريقة العمل</span><span lang="en">Process</span></a>
+      <a href="#experience"><span lang="ar">الخبرات</span><span lang="en">Experience</span></a>
+      <a href="#contact"><span lang="ar">تواصل</span><span lang="en">Contact</span></a>
     </div>
+    <button class="lang-btn" id="langBtn" type="button"><span lang="ar">English</span><span lang="en">العربية</span></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><i class="fas fa-circle"></i><span lang="ar">متاح لمشاريع جديدة عن بُعد</span><span lang="en">Available for remote projects</span></span>
+      <h1>
+        <span lang="ar">مطور <span class="g">Full-Stack</span> وتطبيقات <span class="g">Flutter</span></span>
+        <span lang="en"><span class="g">Full-Stack</span> &amp; <span class="g">Flutter</span> Developer</span>
+      </h1>
+      <p class="lead" lang="ar">أبني تطبيقات جوال وأنظمة ويب متكاملة بـ Flutter و Laravel منذ أكثر من 10 سنوات. أعمل مع الشركات والوكالات كمطور من الباطن (White-label): أنفّذ المشروع باسمكم، وأسلّم الكود كاملًا.</p>
+      <p class="lead" lang="en">I build mobile apps and complete web systems with Flutter and Laravel, with 10+ years of experience. I work with companies and agencies as a white-label developer: I deliver under your brand and hand over the full source code.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#contact"><i class="fas fa-paper-plane"></i><span lang="ar">ابدأ مشروعك</span><span lang="en">Start a project</span></a>
+        <a class="btn btn-ghost" href="#work"><i class="fas fa-briefcase"></i><span lang="ar">شاهد أعمالي</span><span lang="en">See my work</span></a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10+</b><span lang="ar">سنوات خبرة</span><span lang="en">Years experience</span></div>
+        <div class="stat"><b>15+</b><span lang="ar">نظام ومشروع</span><span lang="en">Systems delivered</span></div>
+        <div class="stat"><b>100%</b><span lang="ar">تسليم الكود</span><span lang="en">Code ownership</span></div>
+      </div>
+    </div>
+    <div>
+      <!-- استبدل هذا الشكل بلقطة شاشة حقيقية من تطبيق AZURA: <img src="azura.png" class="phone-img"> -->
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="s-top"><span>AZURA</span><i class="fas fa-bag-shopping"></i></div>
+          <div class="s-search"></div>
+          <div class="s-banner"></div>
+          <div class="s-grid"><div class="s-item"></div><div class="s-item"></div><div class="s-item"></div><div class="s-item"></div></div>
+          <div class="s-nav"></div>
+        </div>
+      </div>
+      <div class="phone-cap"><span lang="ar">تطبيق AZURA: Flutter + Laravel</span><span lang="en">AZURA app: Flutter + Laravel</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- Services -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <small><span lang="ar">الخدمات</span><span lang="en">Services</span></small>
+      <h2><span lang="ar">ماذا أقدم لك</span><span lang="en">What I can build for you</span></h2>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon"><i class="fas fa-mobile-screen"></i></div>
+        <h3><span lang="ar">تطبيقات جوال Flutter</span><span lang="en">Flutter Mobile Apps</span></h3>
+        <p lang="ar">تطبيقات Android و iOS بكود واحد، بتصميم سلس ومربوطة بلوحة تحكم.</p>
+        <p lang="en">Android &amp; iOS apps from one codebase, smooth UI, connected to your admin panel.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><i class="fab fa-laravel"></i></div>
+        <h3><span lang="ar">أنظمة ويب Laravel</span><span lang="en">Laravel Web Systems</span></h3>
+        <p lang="ar">لوحات تحكم، أنظمة إدارة، حجوزات، مخزون، تقارير وصلاحيات متعددة.</p>
+        <p lang="en">Admin panels, management systems, bookings, inventory, reports and role-based access.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><i class="fas fa-plug"></i></div>
+        <h3><span lang="ar">APIs والتكاملات</span><span lang="en">APIs &amp; Integrations</span></h3>
+        <p lang="ar">REST APIs، ربط WhatsApp API و Facebook API، بوابات دفع، و OpenAI / Claude.</p>
+        <p lang="en">REST APIs, WhatsApp &amp; Facebook APIs, payment gateways, OpenAI / Claude integration.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><i class="fas fa-handshake"></i></div>
+        <h3><span lang="ar">مطور من الباطن للوكالات</span><span lang="en">White-label for Agencies</span></h3>
+        <p lang="ar">أنضم لفريقك عند ضغط المشاريع، وأنفّذ باسمكم بدون تواصل مع عملائكم.</p>
+        <p lang="en">Extra hands when you're overloaded. I deliver under your name, with no contact with your clients.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><i class="fas fa-screwdriver-wrench"></i></div>
+        <h3><span lang="ar">تطوير وصيانة أنظمة قائمة</span><span lang="en">Maintain &amp; Extend</span></h3>
+        <p lang="ar">إضافة مزايا، إصلاح أخطاء، وتحسين أداء مشاريع Laravel الحالية.</p>
+        <p lang="en">New features, bug fixes and performance work on existing Laravel projects.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><i class="fas fa-cloud"></i></div>
+        <h3><span lang="ar">قواعد بيانات ونشر</span><span lang="en">Databases &amp; Deployment</span></h3>
+        <p lang="ar">MySQL و PostgreSQL، والنشر على AWS والاستضافات ولوحات Plesk.</p>
+        <p lang="en">MySQL &amp; PostgreSQL, deployment on AWS, shared hosting and Plesk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Work -->
+<section class="alt" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <small><span lang="ar">الأعمال</span><span lang="en">Selected work</span></small>
+      <h2><span lang="ar">مشاريع حقيقية تعمل الآن</span><span lang="en">Real projects, live today</span></h2>
+    </div>
+    <div class="grid3">
+
+      <div class="card proj featured">
+        <span class="tag-top"><span lang="ar">تطبيق جوال + موقع</span><span lang="en">Mobile app + Web</span></span>
+        <h3>AZURA</h3>
+        <p lang="ar">منصة سوق إلكتروني: تطبيق Flutter بتصميم خاص للجوال يحمل جميع وظائف الموقع، مربوط بموقع ولوحة تحكم Laravel عبر REST API، وأي تحديث في لوحة التحكم يظهر مباشرة في التطبيق.</p>
+        <p lang="en">Marketplace platform: a Flutter app with its own mobile design carrying every feature of the website, connected to a Laravel site and admin panel via REST API. Changes in the dashboard appear in the app instantly.</p>
+        <div class="tags"><span>Flutter</span><span>Dart</span><span>Laravel</span><span>Livewire</span><span>REST API</span></div>
+        <a class="plink" href="https://azura.testingsystem.it.com/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i><span lang="ar">زيارة الموقع</span><span lang="en">Visit site</span></a>
+      </div>
+
+      <div class="card proj">
+        <span class="tag-top"><span lang="ar">نظام حكومي</span><span lang="en">Government system</span></span>
+        <h3><span lang="ar">نظام الحضور ومتابعة الموظفين</span><span lang="en">Employee Attendance &amp; Tasks</span></h3>
+        <p lang="ar">تسجيل الحضور والانصراف، إدارة المهام، تقارير وصلاحيات متعددة.</p>
+        <p lang="en">Attendance tracking, task management, reports and multi-level permissions.</p>
+        <div class="tags"><span>Laravel</span><span>Livewire</span><span>MySQL</span></div>
+        <a class="plink" href="https://emp.mot.ps/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i>emp.mot.ps</a>
+      </div>
+
+      <div class="card proj">
+        <span class="tag-top"><span lang="ar">تعليم</span><span lang="en">Education</span></span>
+        <h3><span lang="ar">نظام الامتحانات الإلكترونية</span><span lang="en">Online Exams System</span></h3>
+        <p lang="ar">امتحانات للطلاب موزعة على المديريات، بأدوار مالك ومدقق ومستخدمين، وتقارير للنتائج.</p>
+        <p lang="en">Student exams across directorates with owner, auditor and user roles, plus result reports.</p>
+        <div class="tags"><span>Laravel</span><span>MySQL</span><span>RBAC</span></div>
+        <a class="plink" href="https://eservices.mot.ps/exams/public/login" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i>eservices.mot.ps</a>
+      </div>
+
+      <div class="card proj">
+        <span class="tag-top"><span lang="ar">تعليم</span><span lang="en">Education</span></span>
+        <h3><span lang="ar">أكاديمية الهداية</span><span lang="en">Al-Hidaya Academy</span></h3>
+        <p lang="ar">منصة لإدارة أكاديمية الهداية لتعليم القرآن الكريم ومتابعة الطلاب.</p>
+        <p lang="en">Management platform for a Quran teaching academy and its students.</p>
+        <div class="tags"><span>Laravel</span><span>MySQL</span></div>
+        <a class="plink" href="https://emp.mot.ps/quran/public/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i><span lang="ar">زيارة المنصة</span><span lang="en">Visit</span></a>
+      </div>
+
+      <div class="card proj">
+        <span class="tag-top"><span lang="ar">حجوزات</span><span lang="en">Booking</span></span>
+        <h3><span lang="ar">موقع حجز فنادق</span><span lang="en">Hotel Booking Website</span></h3>
+        <p lang="ar">نظام حجز فنادق من الصفر مع ربط WhatsApp API ومزايا متقدمة.</p>
+        <p lang="en">Hotel booking platform built from scratch with WhatsApp API integration.</p>
+        <div class="tags"><span>Laravel</span><span>WhatsApp API</span><span>REST API</span></div>
+        <a class="plink" href="https://hotel.kevalayqueen.com" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i>hotel.kevalayqueen.com</a>
+      </div>
+
+      <div class="card proj">
+        <span class="tag-top"><span lang="ar">حجوزات</span><span lang="en">Booking</span></span>
+        <h3><span lang="ar">نظام حجوزات سفن (ليبيا – تركيا)</span><span lang="en">Ferry Booking (Libya – Turkey)</span></h3>
+        <p lang="ar">عمليات حسابية ومالية معقدة، تقارير، ربط API، ودعم فني.</p>
+        <p lang="en">Complex pricing and financial operations, reports, API integration and support.</p>
+        <div class="tags"><span>Laravel</span><span>Vue.js</span><span>DataTables</span></div>
+        <a class="plink" href="https://admin.mmtbook.com" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i>mmtbook.com</a>
+      </div>
+
+      <div class="card proj">
+        <span class="tag-top"><span lang="ar">إدارة</span><span lang="en">Operations</span></span>
+        <h3><span lang="ar">نظام إدارة شبكات ومشتركين</span><span lang="en">Network &amp; Subscribers Manager</span></h3>
+        <p lang="ar">إدارة المشتركين والتركيبات، حسابات، مخزون، وصلاحيات بين الأدمن والفني.</p>
+        <p lang="en">Subscribers and installations, accounting, inventory, admin/technician permissions.</p>
+        <div class="tags"><span>Laravel</span><span>MySQL</span></div>
+        <a class="plink" href="https://task.chatsky.net" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i>task.chatsky.net</a>
+      </div>
+
+      <div class="card proj">
+        <span class="tag-top"><span lang="ar">إعلام</span><span lang="en">Media</span></span>
+        <h3><span lang="ar">ليفانت نيوز ومهاجرون الآن</span><span lang="en">The Levant News &amp; Immigrants Now</span></h3>
+        <p lang="ar">مزايا جديدة، ربط API، تقارير، استطلاعات، ونشر تلقائي على فيسبوك.</p>
+        <p lang="en">New features, API integrations, reports, surveys and Facebook auto-publishing.</p>
+        <div class="tags"><span>Laravel</span><span>Facebook API</span></div>
+        <a class="plink" href="https://thelevantnews.com" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i>thelevantnews.com</a>
+      </div>
+
+      <div class="card proj">
+        <span class="tag-top"><span lang="ar">خدمات حكومية</span><span lang="en">E-government</span></span>
+        <h3><span lang="ar">خدمات وزارة المواصلات</span><span lang="en">Ministry of Transport e-Services</span></h3>
+        <p lang="ar">اختبارات المدارس، الامتحانات التجريبية، ونظام السيارات الحكومية.</p>
+        <p lang="en">School tests, trial exams and government vehicles systems.</p>
+        <div class="tags"><span>Laravel</span><span>React</span><span>Ajax</span></div>
+        <a class="plink" href="https://eservices.mot.ps/trial-exams" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i>eservices.mot.ps</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <small><span lang="ar">طريقة العمل</span><span lang="en">How we'll work</span></small>
+      <h2><span lang="ar">واضح من أول يوم</span><span lang="en">Clear from day one</span></h2>
+    </div>
+    <div class="steps">
+      <div class="card step">
+        <h3><span lang="ar">فهم المشروع</span><span lang="en">Understand</span></h3>
+        <p lang="ar">نتفق على المتطلبات والمراحل والسعر والمدة كتابيًا.</p>
+        <p lang="en">We agree on scope, milestones, price and timeline in writing.</p>
+      </div>
+      <div class="card step">
+        <h3><span lang="ar">التنفيذ على مراحل</span><span lang="en">Build in milestones</span></h3>
+        <p lang="ar">كل مرحلة لها تسليم واضح تجربه بنفسك.</p>
+        <p lang="en">Each milestone ends with something you can test yourself.</p>
+      </div>
+      <div class="card step">
+        <h3><span lang="ar">تحديثات مستمرة</span><span lang="en">Regular updates</span></h3>
+        <p lang="ar">أشاركك التقدم بشكل دوري عبر واتساب أو أي أداة تفضلها.</p>
+        <p lang="en">Progress updates on WhatsApp, Slack or your tool of choice.</p>
+      </div>
+      <div class="card step">
+        <h3><span lang="ar">التسليم والدعم</span><span lang="en">Deliver &amp; support</span></h3>
+        <p lang="ar">تستلم الكود كاملًا مع التوثيق، ودعم بعد التسليم.</p>
+        <p lang="en">Full source code and documentation, with post-launch support.</p>
+      </div>
+    </div>
+    <div class="promise">
+      <div><i class="fas fa-check-circle"></i><span lang="ar">الدفع على مراحل بعد استلام كل مرحلة</span><span lang="en">Pay per milestone, after delivery</span></div>
+      <div><i class="fas fa-check-circle"></i><span lang="ar">الكود ملكك بالكامل، والتزام بالسرية</span><span lang="en">You own all the code, NDA-friendly</span></div>
+      <div><i class="fas fa-check-circle"></i><span lang="ar">توقيت قريب من السعودية والخليج (UTC+2)</span><span lang="en">Gulf-friendly time zone (UTC+2)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="alt" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <small><span lang="ar">التقنيات</span><span lang="en">Tech stack</span></small>
+      <h2><span lang="ar">الأدوات التي أعمل بها</span><span lang="en">Tools I work with</span></h2>
+    </div>
+    <div class="skills">
+      <span class="hl">Flutter</span><span class="hl">Dart</span><span class="hl">Laravel</span><span class="hl">PHP</span><span class="hl">Livewire</span><span class="hl">REST APIs</span>
+      <span>MySQL</span><span>PostgreSQL</span><span>SQL Server</span><span>Vue.js</span><span>React</span><span>Node.js</span>
+      <span>C# / .NET</span><span>JavaScript / jQuery / Ajax</span><span>AWS</span><span>WhatsApp API</span><span>OpenAI / Claude API</span><span>Git</span>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="wrap grid2">
+    <div>
+      <div class="sec-head">
+        <small><span lang="ar">الخبرات</span><span lang="en">Experience</span></small>
+        <h2><span lang="ar">مسيرتي المهنية</span><span lang="en">Career</span></h2>
+      </div>
+      <div class="tl">
+        <div class="item">
+          <div class="when"><span lang="ar">2019 – الآن</span><span lang="en">2019 – Present</span></div>
+          <h3>Full-Stack &amp; Flutter Developer</h3>
+          <div class="where"><span lang="ar">عمل حر عن بُعد</span><span lang="en">Freelance · Remote</span></div>
+        </div>
+        <div class="item">
+          <div class="when"><span lang="ar">2020 – الآن</span><span lang="en">2020 – Present</span></div>
+          <h3>Full-Stack Developer</h3>
+          <div class="where"><span lang="ar">وزارة المواصلات – فلسطين</span><span lang="en">Ministry of Transport – Palestine</span></div>
+        </div>
+        <div class="item">
+          <div class="when">2019 – 2020</div>
+          <h3>Laravel Developer</h3>
+          <div class="where"><span lang="ar">شركة القمة للبرمجيات (مشروع طبيبي)</span><span lang="en">Al-Qimma Software (Tabibi project)</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head">
+        <small><span lang="ar">التعليم</span><span lang="en">Education</span></small>
+        <h2><span lang="ar">المؤهلات</span><span lang="en">Background</span></h2>
+      </div>
+      <div class="tl">
+        <div class="item">
+          <div class="when">2011</div>
+          <h3><span lang="ar">بكالوريوس تكنولوجيا المعلومات</span><span lang="en">B.Sc. Information Technology</span></h3>
+          <div class="where"><span lang="ar">الجامعة الإسلامية – غزة</span><span lang="en">Islamic University of Gaza</span></div>
+        </div>
+        <div class="item">
+          <div class="when"><span lang="ar">دورات</span><span lang="en">Courses</span></div>
+          <h3>ASP.NET MVC 5 · Laravel · E-Commerce with Laravel</h3>
+          <div class="where"><span lang="ar">اللغات: العربية (أم)، الإنجليزية (جيد جدًا)</span><span lang="en">Languages: Arabic (native), English (very good)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2><span lang="ar">عندك مشروع؟ خلّينا نتكلم</span><span lang="en">Have a project? Let's talk</span></h2>
+      <p lang="ar">أرسل لي فكرة مشروعك أو احتياج فريقك، وأرد عليك بخطة واضحة وتقدير للمدة والتكلفة.</p>
+      <p lang="en">Send me your idea or what your team needs, and I'll reply with a clear plan, timeline and estimate.</p>
+      <div class="cta">
+        <a class="btn btn-wa" href="https://wa.me/970595970492" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+        <a class="btn btn-primary" href="mailto:mohjam_2005@hotmail.com"><i class="fas fa-envelope"></i>mohjam_2005@hotmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mahmoud-abu-amsha-86b08632/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span lang="ar">© 2026 محمود أبو عمشة · مطور Full-Stack و Flutter</span>
+  <span lang="en">© 2026 Mahmoud Abu Amsha · Full-Stack &amp; Flutter Developer</span>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){
+    root.lang=l; root.dir=(l==='ar')?'rtl':'ltr';
+    try{localStorage.setItem('lang',l);}catch(e){}
+  }
+  var q=new URLSearchParams(location.search).get('lang');
+  var saved=null; try{saved=localStorage.getItem('lang');}catch(e){}
+  setLang(q==='en'||q==='ar'?q:(saved||'ar'));
+  document.getElementById('langBtn').addEventListener('click',function(){
+    setLang(root.lang==='ar'?'en':'ar');
+  });
+})();
+</script>
 </body>
 </html>
